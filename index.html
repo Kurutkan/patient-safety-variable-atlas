@@ -1,7 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Patient Safety Variable Atlas</title>
+<meta name="description" content="Interactive evidence map of 2,418 standardised variables and 5,749 tested relationships from 1,638 quantitative studies on Patient Safety (Web of Science): predictors, outcomes, mediators, moderators, a model builder and a research gap map. English and Turkish.">
+<link rel="canonical" href="https://kurutkan.github.io/patient-safety-variable-atlas/">
+<meta name="author" content="Kurutkan, M. N.">
+<meta name="theme-color" content="#0b6e75">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Patient Safety Variable Atlas">
+<meta property="og:description" content="Interactive evidence map of 2,418 standardised variables and 5,749 tested relationships from 1,638 quantitative studies on Patient Safety (Web of Science): predictors, outcomes, mediators, moderators, a model builder and a research gap map. English and Turkish.">
+<meta property="og:url" content="https://kurutkan.github.io/patient-safety-variable-atlas/">
+<meta property="og:image" content="https://kurutkan.github.io/patient-safety-variable-atlas/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Patient Safety Variable Atlas: evidence map of variables in quantitative studies">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Patient Safety Variable Atlas">
+<meta name="twitter:description" content="Interactive evidence map of 2,418 standardised variables and 5,749 tested relationships from 1,638 quantitative studies on Patient Safety (Web of Science): predictors, outcomes, mediators, moderators, a model builder and a research gap map. English and Turkish.">
+<meta name="twitter:image" content="https://kurutkan.github.io/patient-safety-variable-atlas/og.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b6e75'/%3E%3Cpath d='M7 22 13 11 19 18 25 9' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='7' cy='22' r='2.6' fill='%23fff'/%3E%3Ccircle cx='25' cy='9' r='2.6' fill='%23fff'/%3E%3C/svg%3E">
 <meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preload" href="atlas_data.json" as="fetch" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <style>
 /* Layout: instrument panel with three views (Atlas / Model builder / Gap map); index left, canvas centre, ledger right; stacks on phones */
@@ -55,7 +78,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,.row:focus-visible
 .cy{flex:1;min-height:420px}
 .maphead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
 .maphead h2{font:600 1.1rem var(--f-body);margin:0}
-.chip{font:11px var(--f-mono);padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);letter-spacing:.02em}
+.chip{font:12px var(--f-mono);padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);letter-spacing:.02em}
 .maphead label{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
 .maphead input[type=range]{width:90px;padding:0}
 .btn{font:600 12px var(--f-body);border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:6px;padding:5px 10px;cursor:pointer}
@@ -64,13 +87,13 @@ input:focus-visible,select:focus-visible,button:focus-visible,.row:focus-visible
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;text-align:center}
 .stats div{border:1px solid var(--line);border-radius:6px;padding:5px 2px}
 .stats b{display:block;font:600 1.05rem var(--f-mono);font-variant-numeric:tabular-nums}
-.stats small{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.stats small{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 h3{font:600 12px var(--f-body);text-transform:uppercase;letter-spacing:.07em;margin:0 0 4px;display:flex;align-items:center;gap:2px}
-.sub{font-size:11.5px;color:var(--muted);margin:-2px 0 4px 6px}
+.sub{font-size:12px;color:var(--muted);margin:-2px 0 4px 6px}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px;padding:4px 6px;border-radius:5px;cursor:pointer;font-size:13px}
 .row:hover,.row.on{background:var(--accent-soft)}
 .row .n{font:12px var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-.g{font:600 10.5px var(--f-mono);padding:0 5px;border-radius:4px;border:1px solid currentColor;margin-left:4px}
+.g{font:600 11.5px var(--f-mono);padding:0 5px;border-radius:4px;border:1px solid currentColor;margin-left:4px}
 .gA{color:var(--pos)}.gB{color:var(--accent)}.gC{color:var(--muted)}.gD{color:var(--ns)}
 .prop{color:var(--prop)}
 .p{color:var(--pos)}.m{color:var(--neg)}.z{color:var(--ns)}
@@ -78,8 +101,8 @@ h3{font:600 12px var(--f-body);text-transform:uppercase;letter-spacing:.07em;mar
 .papers{border-top:1px solid var(--line);padding-top:10px}
 .paper{padding:6px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
 .paper a{color:var(--accent);text-decoration:none;font-weight:500}.paper a:hover{text-decoration:underline}
-.paper .pm{font:11px var(--f-mono);color:var(--muted)}
-.note{font-size:11.5px;color:var(--muted);line-height:1.45}
+.paper .pm{font:12px var(--f-mono);color:var(--muted)}
+.note{font-size:12px;color:var(--muted);line-height:1.45}
 .modeltxt{font-size:13px;line-height:1.55;border:1px solid var(--line);border-radius:6px;padding:10px;background:var(--bg)}
 .gapwrap{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:12px;height:calc(100% - 92px);min-height:560px}
 .heat{overflow:auto;padding:12px}
@@ -92,7 +115,7 @@ td.c.on{outline:2px solid var(--prop);outline-offset:1px}
 td.c.zero{background:repeating-linear-gradient(135deg,var(--line) 0 1.5px,transparent 1.5px 7px)!important;color:var(--muted)!important}
 td.tot,th.tot{font:600 12px var(--f-mono);color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
 .gaphead{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}
-.hlegend{display:flex;gap:6px 16px;align-items:center;font-size:11.5px;color:var(--muted);margin-top:12px;flex-wrap:wrap}
+.hlegend{display:flex;gap:6px 16px;align-items:center;font-size:12px;color:var(--muted);margin-top:12px;flex-wrap:wrap}
 .hlegend span{display:inline-flex;align-items:center;gap:6px}
 .hlegend .ramp{width:120px;height:10px;border-radius:3px;background:linear-gradient(90deg,var(--heat0),var(--heat1))}
 .hlegend .hz{width:18px;height:12px;border-radius:3px;background:repeating-linear-gradient(135deg,var(--line) 0 1.5px,transparent 1.5px 7px);border:1px solid var(--line)}
@@ -101,7 +124,7 @@ td.tot,th.tot{font:600 12px var(--f-mono);color:var(--muted);text-align:center;f
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin-bottom:12px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px}
 .kpi b{display:block;font:600 1.45rem/1.15 var(--f-mono);font-variant-numeric:tabular-nums}
-.kpi small{color:var(--muted);font-size:11.5px}
+.kpi small{color:var(--muted);font-size:12px}
 .ogrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .card{padding:14px 16px;gap:6px;overflow:visible}
 .card.wide{grid-column:1/-1}
@@ -109,10 +132,10 @@ td.tot,th.tot{font:600 12px var(--f-mono);color:var(--muted);text-align:center;f
 .chead h3{margin:0}
 .tools{display:flex;gap:4px;align-items:center;margin-left:auto}
 .maphead .tools{margin-left:auto}
-.btn.sm{padding:3px 8px;font-size:11.5px;min-width:28px}
+.btn.sm{padding:3px 8px;font-size:12px;min-width:28px}
 a.btn{text-decoration:none}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;padding:2px;gap:2px;flex-wrap:wrap}
-.seg button{font:600 11.5px var(--f-body);border:0;background:transparent;color:var(--muted);padding:3px 8px;border-radius:4px;cursor:pointer}
+.seg button{font:600 12px var(--f-body);border:0;background:transparent;color:var(--muted);padding:3px 8px;border-radius:4px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent)}
 .chart svg{display:block;width:100%;height:auto}
 .chart g.hit:hover .bar{opacity:.72}
@@ -123,15 +146,50 @@ a.btn{text-decoration:none}
 .pstep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:center}
 .pbox{border:1px solid var(--accent);border-radius:6px;padding:6px 10px;background:var(--accent-soft)}
 .pbox b,.pex b{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-.pex{border:1px dashed var(--line);border-radius:6px;padding:4px 10px;color:var(--muted);font-size:11.5px;line-height:1.5}
+.pex{border:1px dashed var(--line);border-radius:6px;padding:4px 10px;color:var(--muted);font-size:12px;line-height:1.5}
 .parrow{color:var(--muted);padding-left:18px;line-height:1;font-size:13px}
 .mini{margin-top:4px}
 @media (max-width:1100px){.app{grid-template-columns:220px minmax(0,1fr);height:auto}.app>.box:not(.ledger){height:min(78vh,640px)}.ledger{grid-column:1/-1;max-height:none}.gapwrap{grid-template-columns:1fr;height:auto}}
 #sankey{overflow-x:auto}
-@media (max-width:900px){.ogrid{grid-template-columns:minmax(0,1fr)}.over{height:auto}#sankey svg{min-width:760px}.meta{overflow-wrap:anywhere;min-width:0}.tabs{flex-wrap:wrap}}
-@media (max-width:700px){.app,.gapwrap{display:flex;flex-direction:column;height:auto}.side{max-height:260px}.cy{height:460px;flex:none}.lang{margin-left:0}}
+@media (max-width:900px){.ogrid{grid-template-columns:minmax(0,1fr)}.over{height:auto}.meta{overflow-wrap:anywhere;min-width:0}}
+/* sticky header, skip link, focus, footer, view fade */
+header{position:sticky;top:0;z-index:15;background:var(--bg);margin-top:-12px;padding-top:12px;padding-bottom:8px;margin-bottom:2px}
+.skip{position:absolute;left:12px;top:-60px;z-index:30;background:var(--accent);color:var(--panel);padding:8px 14px;border-radius:6px;font-weight:600;text-decoration:none}
+.skip:focus{top:8px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+main{display:contents}main:focus{outline:none}
+@media (min-width:901px){header{flex-wrap:nowrap}header>*{flex-shrink:0}header>h1{flex:0 1 auto;min-width:12ch}header>.meta{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.tabs button,.lang button{min-height:32px}
+.btn{min-height:28px}
+.seg button{padding:5px 10px;min-height:28px}
+.vitem,.row{min-height:28px;align-items:center}
+footer{margin-top:16px;padding:14px 2px 6px;border-top:1px solid var(--line);color:var(--muted);font-size:12.5px;line-height:1.6;display:flex;flex-wrap:wrap;gap:4px 18px;justify-content:space-between}
+footer a{color:var(--accent)}
+footer cite{font-style:normal;color:var(--fg)}
+@keyframes vfade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+#v-over:not([hidden]),#v-atlas:not([hidden]),#v-model:not([hidden]),#v-gaps:not([hidden]){animation:vfade .18s ease-out}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media (max-width:700px){
+  header{gap:6px 8px}
+  h1{font-size:1.05rem;flex:1 1 0;min-width:0;order:1}
+  header #xlsx{display:none}.lang{order:3;margin-left:0}
+  .tabs{order:4;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tabs button{flex:1 0 auto;white-space:nowrap;padding:6px 9px}
+  header .meta{display:none}
+  .app,.gapwrap{display:flex;flex-direction:column;height:auto}
+  .app>section.box{order:1}.app>.side{order:2;max-height:300px}.app>.ledger{order:3}
+  .side .list{min-height:120px}
+  .cy{height:min(62vh,460px);flex:none}
+  .stats small{letter-spacing:.02em;font-size:11px}
+  .btn.sm,.seg button{min-height:32px}
+  .vitem,.row{min-height:34px}
+  .maphead input[type=range]{height:28px}
+}
 </style>
-
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Skip to content</a>
 <header>
   <h1 data-i18n="title">Patient Safety Variable Atlas</h1>
   <div class="tabs" role="tablist">
@@ -144,6 +202,7 @@ a.btn{text-decoration:none}
   <a class="btn sm" id="xlsx" hidden download data-i18n="dlData">Data (Excel)</a>
   <div class="lang" aria-label="Language"><button id="l-en" data-lang="en" aria-pressed="true">EN</button><button id="l-tr" data-lang="tr" aria-pressed="false">TR</button></div>
 </header>
+<main id="main" tabindex="-1">
 <div class="legend">
   <span><i class="mi-iv"></i><span data-i18n="lgIV">predictor (IV)</span></span><span><i class="mi-dv"></i><span data-i18n="lgDV">outcome (DV)</span></span>
   <span><i class="mi-me"></i><span data-i18n="lgMe">mediator</span></span><span><i class="mi-mo"></i><span data-i18n="lgMo">moderator</span></span>
@@ -217,6 +276,11 @@ a.btn{text-decoration:none}
     <div class="hlegend"><span><span data-i18n="hlFew"></span><span class="ramp"></span><span data-i18n="hlMany"></span></span><span><span class="hz"></span><span data-i18n="hlZero"></span></span></div></section>
   <aside class="box ledger" id="gledger"></aside>
 </div>
+</main>
+<footer>
+  <span><span data-i18n="cite">How to cite</span>: <cite id="citation">Kurutkan, M. N. (2026). Patient Safety Variable Atlas [Interactive evidence map]. https://kurutkan.github.io/patient-safety-variable-atlas/</cite></span>
+  <span><a href="https://orcid.org/0000-0002-3740-4231" rel="author">ORCID</a> · <a href="https://healthtopic.org">healthtopic.org</a> · <a href="atlas_data.json" data-i18n="rawData">Data (JSON)</a> · <a id="xlsxF" hidden download data-i18n="dlData">Data (Excel)</a></span>
+</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/cytoscape/3.28.1/cytoscape.min.js"></script>
 <script>
@@ -245,7 +309,7 @@ const I18N = {
   gapIntro: "Rows are the category of the independent variable, columns the category of the outcome. Each cell counts distinct studies. Pale cells are evidence gaps; select a cell to see what has been tested there.",
   gapCell: (a, b, n) => `${a} → ${b}: ${n} studies`, gapTop: "Most studied relationships in this cell", gapEmpty: "No study has tested a relationship in this cell. This is an open gap.",
   gapPick: "Select a cell in the matrix.", ivCat: "IV category", dvCat: "Outcome category", via: "via",
-  tabOver: "Overview", dlData: "Data (Excel)",
+  tabOver: "Overview", dlData: "Data (Excel)", skip: "Skip to content", cite: "How to cite", rawData: "Data (JSON)",
   kStudies: "studies included", kRels: "tested relationships", kVars: "standardised variables", kMe: "mediation tests", kMo: "moderation tests", kCtry: "countries", kYears: "publication years",
   sankeyT: "How the evidence flows between categories",
   sankeyN: "Left: category of the independent variable. Right: category of the outcome. Band width is the number of distinct studies that tested at least one link between the two categories, so one study can sit in several bands. Hover a band for its count; select it to open that cell in the gap map.",
@@ -294,7 +358,7 @@ const I18N = {
   gapIntro: "Satırlar bağımsız değişkenin, sütunlar sonuç değişkeninin kategorisidir. Her hücre farklı çalışma sayısını gösterir. Soluk hücreler kanıt boşluklarıdır; ne test edildiğini görmek için bir hücre seçin.",
   gapCell: (a, b, n) => `${a} → ${b}: ${n} çalışma`, gapTop: "Bu hücrede en çok çalışılan ilişkiler", gapEmpty: "Bu hücrede hiçbir çalışma ilişki test etmemiş. Açık bir boşluk.",
   gapPick: "Matristen bir hücre seçin.", ivCat: "Bağımsız kategori", dvCat: "Sonuç kategorisi", via: "aracılığıyla",
-  tabOver: "Genel bakış", dlData: "Veri (Excel)",
+  tabOver: "Genel bakış", dlData: "Veri (Excel)", skip: "İçeriğe atla", cite: "Atıf", rawData: "Veri (JSON)",
   kStudies: "dahil edilen çalışma", kRels: "test edilen ilişki", kVars: "standart değişken", kMe: "aracılık testi", kMo: "düzenleyicilik testi", kCtry: "ülke", kYears: "yayın yılları",
   sankeyT: "Kanıtın kategoriler arasındaki akışı",
   sankeyN: "Sol: bağımsız değişkenin kategorisi. Sağ: sonuç değişkeninin kategorisi. Bant kalınlığı, iki kategori arasında en az bir bağlantıyı test eden farklı çalışma sayısıdır; bu yüzden bir çalışma birden fazla bantta yer alabilir. Sayıyı görmek için bandın üzerine gelin; boşluk haritasında açmak için banda tıklayın.",
@@ -407,6 +471,7 @@ function init() {
   });
   const redraw = () => { if (view === "atlas") draw(); if (view === "model" && mfocus) buildModel(); if (view === "gaps") renderGaps(); if (view === "over") renderOver(); };
   matchMedia("(prefers-color-scheme: dark)").addEventListener("change", redraw);
+  matchMedia("(max-width: 640px)").addEventListener("change", () => { if (view === "over") sankey($("#sankey")); });
   new MutationObserver(redraw).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   focus = [...D.nodes].sort((a, b) => b.k - a.k)[0].id;
   setLang(LANG, true);
@@ -425,17 +490,23 @@ function route() {
   view = v; tipOff();
   ["over", "atlas", "model", "gaps"].forEach(x => { $("#v-" + x).hidden = x !== v; $("#tab-" + x).setAttribute("aria-selected", x === v); });
   document.querySelector(".legend").hidden = v === "over" || v === "gaps";
+  setTitle();
   if (v === "over") renderOver();
   if (v === "atlas") { renderList(); select(focus); }
   if (v === "model") { renderDVList(); buildModel(); }
   if (v === "gaps") renderGaps();
+}
+function setTitle() {
+  const k = { atlas: "tabAtlas", model: "tabModel", gaps: "tabGaps" }[view];
+  const sub = view === "atlas" && focus ? focus : view === "model" && mfocus ? mfocus : "";
+  document.title = (k ? (sub ? sub + " · " : "") + t(k) + " · " : "") + t("title");
 }
 function setLang(l, quiet) {
   LANG = l; try { localStorage.setItem("psva-lang", l); } catch (e) {}
   document.documentElement.lang = l;
   document.querySelectorAll("[data-i18n]").forEach(el => { const v = t(el.dataset.i18n); if (typeof v === "string") el.textContent = v; });
   document.querySelectorAll("[data-i18n-title]").forEach(el => { el.title = t(el.dataset.i18nTitle); el.setAttribute("aria-label", el.title); });
-  if (D.meta.xlsx) { $("#xlsx").href = D.meta.xlsx; $("#xlsx").hidden = false; }
+  if (D.meta.xlsx) ["#xlsx", "#xlsxF"].forEach(s => { $(s).href = D.meta.xlsx; $(s).hidden = false; });
   $("#topmode").innerHTML = [["k", "mAll"], ["DV", "mDV"], ["IV", "mIV"], ["me", "mMe"], ["mo", "mMo"]].map(([k, l]) => `<button data-m="${k}" aria-pressed="${k === TOPM}">${esc(t(l))}</button>`).join("");
   $("#topmode").querySelectorAll("button").forEach(b => b.onclick = () => { TOPM = b.dataset.m; $("#topmode").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderTop(); });
   $("#gmode").innerHTML = [["st", "gmStudies"], ["me", "gmMe"], ["mo", "gmMo"]].map(([k, l]) => `<button data-m="${k}" aria-pressed="${k === GMODE}">${esc(t(l))}</button>`).join("");
@@ -445,7 +516,7 @@ function setLang(l, quiet) {
     const [s, p] = el.querySelectorAll("button"); s.onclick = () => exportChart(id, false); p.onclick = () => exportChart(id, true); });
   document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   $("#q").placeholder = t("search"); $("#q2").placeholder = t("searchDV");
-  document.title = t("title");
+  setTitle();
   $("#meta").textContent = t("meta")(D.meta.n_papers, D.meta.n_edges, D.meta.n_vars, D.meta.built);
   const cur = $("#cat").value;
   $("#cat").innerHTML = `<option value="">${esc(t("allCats"))}</option>` + CAT_ORDER.filter(c => D.nodes.some(n => n.c === c)).map(c => `<option value="${esc(c)}">${esc(catL(c))}</option>`).join("");
@@ -846,8 +917,26 @@ function sankey(el) {
   const R = cats.map(b => [b, cats.reduce((s, a) => s + val(a, b), 0)]).filter(x => x[1]);
   const total = L.reduce((s, x) => s + x[1], 0); if (!total) { el.innerHTML = ""; return; }
   // each node gets at least an 18px slot so small categories keep a readable label
-  const W = 1100, gap = 8, minSlot = 18, x1 = 330, x2 = W - 350, nw = 12;
-  const n = Math.max(L.length, R.length), sc = (440 - gap * (n - 1) - minSlot * n * .35) / total;
+  // phones: drawn at the real width with labels inside the plot (haloed) instead of a 1100-wide canvas that scrolls sideways
+  const narrow = (el.clientWidth || 1100) < 640;
+  const W = narrow ? Math.max(300, el.clientWidth) : 1100, gap = 8, minSlot = narrow ? 30 : 18, nw = narrow ? 8 : 12;
+  const x1 = narrow ? 0 : 330, x2 = narrow ? W - nw : W - 350;
+  const maxC = Math.floor((W / 2 - 20) / 6.1);
+  const lines = (s, k) => { const w = s.split(" "), out = [""]; // at most 2 lines; the count goes at the end of the last one
+    w.forEach(x => { const cur = out[out.length - 1]; if (!cur || (cur + " " + x).length <= maxC || out.length === 2) out[out.length - 1] = cur ? cur + " " + x : x; else out.push(x); });
+    const room = maxC - String(k).length - 1;
+    if (out.length === 1 && out[0].length > room && out[0].includes(" ")) { const i = out[0].lastIndexOf(" "); out.push(out[0].slice(i + 1)); out[0] = out[0].slice(0, i); }
+    const last = out.length - 1;
+    if (out[last].length > room) out[last] = out[last].slice(0, room - 1).trimEnd() + "…";
+    return out; };
+  const label = (x, y, anchor, s, k) => {
+    const cnt = `<tspan fill="${C.muted}" ${MONO} font-size="${narrow ? 11 : 11.5}">${k}</tspan>`;
+    if (!narrow) return `<text x="${x}" y="${y + 4}" text-anchor="${anchor}" fill="${C.fg}" font-size="13">${esc(s)} ${cnt}</text>`;
+    const L = lines(s, k), y0 = y + 4 - (L.length - 1) * 6.5;
+    return `<text x="${x}" y="${y0}" text-anchor="${anchor}" fill="${C.fg}" font-size="12" ${halo}>` +
+      L.map((l, i) => `<tspan x="${x}" dy="${i ? 13 : 0}">${esc(l)}${i === L.length - 1 ? " " + cnt : ""}</tspan>`).join("") + `</text>`; };
+  const halo = `stroke="${C.panel}" stroke-width="3.5" stroke-linejoin="round" paint-order="stroke"`;
+  const n = Math.max(L.length, R.length), sc = ((narrow ? 520 : 440) - gap * (n - 1) - minSlot * n * .35) / total;
   const pos = (list) => { let y = 0; const o = {}; list.forEach(([c, v]) => { const h = v * sc; o[c] = { y: y + Math.max(0, (minSlot - h) / 2), h, used: 0, v }; y += Math.max(h, minSlot) + gap; }); o.H = y - gap; return o; };
   const PL = pos(L), PR = pos(R), H = Math.max(PL.H, PR.H);
   let bands = "";
@@ -864,12 +953,14 @@ function sankey(el) {
   let nodes = "";
   L.forEach(([a, v]) => { const p = PL[a];
     nodes += `<g class="nd" data-a="${esc(a)}"><rect x="${x1}" y="${p.y}" width="${nw}" height="${Math.max(2, p.h)}" rx="2" fill="${C.fg}"/>
-      <text x="${x1 - 10}" y="${p.y + p.h / 2 + 4}" text-anchor="end" fill="${C.fg}" font-size="13">${esc(catL(a))} <tspan fill="${C.muted}" ${MONO} font-size="11.5">${G.row[a]?.size || 0}</tspan></text></g>`; });
+      <title>${esc(catL(a))}: ${G.row[a]?.size || 0}</title>
+      ${label(narrow ? x1 + nw + 5 : x1 - 10, p.y + p.h / 2, narrow ? "start" : "end", catL(a), G.row[a]?.size || 0)}</g>`; });
   R.forEach(([b, v]) => { const p = PR[b];
     nodes += `<g class="nd" data-b="${esc(b)}"><rect x="${x2}" y="${p.y}" width="${nw}" height="${Math.max(2, p.h)}" rx="2" fill="${C.fg}"/>
-      <text x="${x2 + nw + 10}" y="${p.y + p.h / 2 + 4}" fill="${C.fg}" font-size="13">${esc(catL(b))} <tspan fill="${C.muted}" ${MONO} font-size="11.5">${G.col[b]?.size || 0}</tspan></text></g>`; });
-  const hdr = `<text x="${x1 + nw}" y="-12" text-anchor="end" fill="${C.muted}" font-size="11.5" font-weight="600" letter-spacing=".06em">${esc(t("ivCat").toUpperCase())}</text>
-    <text x="${x2}" y="-12" fill="${C.muted}" font-size="11.5" font-weight="600" letter-spacing=".06em">${esc(t("dvCat").toUpperCase())}</text>`;
+      <title>${esc(catL(b))}: ${G.col[b]?.size || 0}</title>
+      ${label(narrow ? x2 - 5 : x2 + nw + 10, p.y + p.h / 2, narrow ? "end" : "start", catL(b), G.col[b]?.size || 0)}</g>`; });
+  const hdr = `<text x="${narrow ? 0 : x1 + nw}" y="-12" text-anchor="${narrow ? "start" : "end"}" fill="${C.muted}" font-size="11.5" font-weight="600" letter-spacing=".06em">${esc(t("ivCat").toUpperCase())}</text>
+    <text x="${narrow ? W : x2}" y="-12" text-anchor="${narrow ? "end" : "start"}" fill="${C.muted}" font-size="11.5" font-weight="600" letter-spacing=".06em">${esc(t("dvCat").toUpperCase())}</text>`;
   el.innerHTML = `<svg viewBox="0 -30 ${W} ${H + 40}" ${FONT} role="img" aria-label="${esc(t("sankeyT"))}">${hdr}${bands}${nodes}</svg>`;
   bindTips(el);
   const hl = (pred) => { el.classList.add("hl"); el.querySelectorAll(".band").forEach(p => p.classList.toggle("on", pred(p))); };
@@ -936,3 +1027,5 @@ function renderPrisma() {
     ${st.ex.length ? `<div class="pex">${esc(t("excluded"))}: <b>${f(st.ex.reduce((a, x) => a + x[1], 0))}</b><br>${st.ex.map(([l, n]) => `${esc(l)} <b>${f(n)}</b>`).join("<br>")}</div>` : "<div></div>"}</div>`).join("");
 }
 </script>
+</body>
+</html>
